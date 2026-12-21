@@ -1,0 +1,32 @@
+{
+  "id": "agent-plan",
+  "version": "1.0.0",
+  "title": "Agent 计划",
+  "description": "Agent 分解的任务计划是否可执行、有序、不冗余",
+  "dimensions": [
+    {
+      "key": "executable",
+      "title": "可执行",
+      "description": "每步都能调用真实工具完成",
+      "weight": 2.0,
+      "kind": "boolean",
+      "critical": true
+    },
+    {
+      "key": "ordered",
+      "title": "顺序正确",
+      "description": "依赖关系正确、步骤有序",
+      "weight": 1.0,
+      "kind": "numeric",
+      "scale_max": 5
+    },
+    {
+      "key": "minimal",
+      "title": "不冗余",
+      "description": "没有不必要的步骤",
+      "weight": 1.0,
+      "kind": "numeric",
+      "scale_max": 5
+    }
+  ]
+}

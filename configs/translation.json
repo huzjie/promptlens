@@ -1,0 +1,32 @@
+{
+  "id": "translation",
+  "version": "1.0.0",
+  "title": "翻译质量",
+  "description": "译文是否忠实、流畅、术语统一",
+  "dimensions": [
+    {
+      "key": "faithful",
+      "title": "忠实",
+      "description": "意思与信息量与原文一致",
+      "weight": 2.0,
+      "kind": "boolean",
+      "critical": true
+    },
+    {
+      "key": "fluent",
+      "title": "流畅",
+      "description": "符合目标语言表达习惯",
+      "weight": 1.0,
+      "kind": "numeric",
+      "scale_max": 5
+    },
+    {
+      "key": "terminology",
+      "title": "术语一致",
+      "description": "专业术语使用一致且正确",
+      "weight": 1.0,
+      "kind": "numeric",
+      "scale_max": 5
+    }
+  ]
+}

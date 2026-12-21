@@ -1,0 +1,31 @@
+{
+  "id": "email-draft",
+  "version": "1.0.0",
+  "title": "邮件起草",
+  "description": "商务邮件：结构完整、语气得体、信息齐全",
+  "dimensions": [
+    {
+      "key": "structure",
+      "title": "结构完整",
+      "description": "称呼/正文/结尾齐全",
+      "weight": 1.0,
+      "kind": "boolean"
+    },
+    {
+      "key": "tone",
+      "title": "语气得体",
+      "description": "商务场合下合适",
+      "weight": 1.0,
+      "kind": "numeric",
+      "scale_max": 5
+    },
+    {
+      "key": "complete_info",
+      "title": "信息齐全",
+      "description": "包含行动项与截止时间",
+      "weight": 2.0,
+      "kind": "boolean",
+      "critical": true
+    }
+  ]
+}

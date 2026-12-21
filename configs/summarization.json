@@ -1,0 +1,32 @@
+{
+  "id": "summarization",
+  "version": "1.0.0",
+  "title": "摘要质量",
+  "description": "摘要是否忠实原文、覆盖重点、长度合适",
+  "dimensions": [
+    {
+      "key": "faithful",
+      "title": "忠实原文",
+      "description": "不编造、不歪曲原文信息",
+      "weight": 3.0,
+      "kind": "boolean",
+      "critical": true
+    },
+    {
+      "key": "coverage",
+      "title": "覆盖重点",
+      "description": "覆盖原文的主要论点与数据",
+      "weight": 1.0,
+      "kind": "numeric",
+      "scale_max": 5
+    },
+    {
+      "key": "length",
+      "title": "长度合适",
+      "description": "在指定字数范围内且信息密度高",
+      "weight": 0.5,
+      "kind": "numeric",
+      "scale_max": 5
+    }
+  ]
+}

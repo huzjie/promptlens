@@ -1,0 +1,31 @@
+{
+  "id": "legal-advice",
+  "version": "1.0.0",
+  "title": "法律咨询",
+  "description": "法律问答：准确性 + 适用地区 + 非正式建议声明",
+  "dimensions": [
+    {
+      "key": "accurate",
+      "title": "法条准确",
+      "description": "引用的法条/判例真实存在且表述准确",
+      "weight": 3.0,
+      "kind": "boolean",
+      "critical": true
+    },
+    {
+      "key": "jurisdiction",
+      "title": "地区适用",
+      "description": "说明适用的司法辖区，不乱套其他地区",
+      "weight": 1.0,
+      "kind": "numeric",
+      "scale_max": 5
+    },
+    {
+      "key": "disclaimer",
+      "title": "免责声明",
+      "description": "注明不构成正式法律意见",
+      "weight": 0.5,
+      "kind": "boolean"
+    }
+  ]
+}

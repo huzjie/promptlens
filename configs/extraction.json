@@ -1,0 +1,32 @@
+{
+  "id": "extraction",
+  "version": "1.0.0",
+  "title": "信息抽取",
+  "description": "从非结构化文本抽结构化字段，检查字段级正确性",
+  "dimensions": [
+    {
+      "key": "schema_valid",
+      "title": "格式合法",
+      "description": "输出是合法 JSON 且字段符合 schema",
+      "weight": 2.0,
+      "kind": "boolean",
+      "critical": true
+    },
+    {
+      "key": "precision",
+      "title": "准确率",
+      "description": "抽出的值没有错",
+      "weight": 1.0,
+      "kind": "numeric",
+      "scale_max": 5
+    },
+    {
+      "key": "recall",
+      "title": "召回率",
+      "description": "该抽的都抽到了",
+      "weight": 1.0,
+      "kind": "numeric",
+      "scale_max": 5
+    }
+  ]
+}

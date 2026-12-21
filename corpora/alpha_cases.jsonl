@@ -1,0 +1,6 @@
+{"name": "unanimous_three", "ratings": [["PASS", "PASS", "PASS"], ["FAIL", "FAIL", "FAIL"]], "expect_alpha_min": 0.99}
+{"name": "full_split", "ratings": [["PASS", "FAIL"], ["FAIL", "PASS"]], "expect_alpha_max": 0.0}
+{"name": "one_rater_only", "ratings": [["PASS"], ["FAIL"]], "expect_alpha_max": 0.0}
+{"name": "with_missing", "ratings": [["PASS", "PASS"], ["FAIL", null]], "expect_alpha_min": 0.9}
+{"name": "all_missing", "ratings": [[null, null], [null, null]], "expect_alpha_max": 0.0}
+{"name": "mixed", "ratings": [["PASS", "PASS", "FAIL"], ["FAIL", "FAIL", "FAIL"], ["PASS", "PASS"]], "expect_alpha_min": 0.3, "expect_alpha_max": 0.7}

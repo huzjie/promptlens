@@ -1,0 +1,6 @@
+{"name": "consistent_judge", "forward": ["A", "A", "B", "TIE"], "reverse": ["B", "B", "A", "TIE"], "expect_position_bias": 0.0}
+{"name": "position_biased_always_a", "forward": ["A", "A", "A", "B"], "reverse": ["A", "A", "A", "A"], "expect_position_bias": 0.75}
+{"name": "position_biased_always_tie", "forward": ["A", "B", "TIE"], "reverse": ["TIE", "TIE", "TIE"], "expect_position_bias": 0.6667}
+{"name": "all_flipped", "forward": ["A", "A", "B"], "reverse": ["A", "A", "B"], "expect_position_bias": 1.0}
+{"name": "empty", "forward": [], "reverse": [], "expect_position_bias": 0.0}
+{"name": "single", "forward": ["TIE"], "reverse": ["TIE"], "expect_position_bias": 0.0}

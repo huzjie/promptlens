@@ -1,0 +1,18 @@
+{
+  "id": "strict-boolean",
+  "version": "1.0.0",
+  "title": "严格二值判定",
+  "description": "只看对/错的最小评分表，适合做 CI 门禁",
+  "default_verdict": "ABSTAIN",
+  "min_confidence": 0.6,
+  "dimensions": [
+    {
+      "key": "pass",
+      "title": "通过",
+      "description": "满足验收标准为 1，否则 0",
+      "weight": 1.0,
+      "kind": "boolean",
+      "critical": true
+    }
+  ]
+}

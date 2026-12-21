@@ -1,0 +1,10 @@
+{"name": "valid_minimal", "value": {"item_id": "i1", "verdict": "PASS"}, "expect_ok": true}
+{"name": "missing_item_id", "value": {"verdict": "PASS"}, "expect_ok": false}
+{"name": "bad_verdict", "value": {"item_id": "i1", "verdict": "MAYBE"}, "expect_ok": false}
+{"name": "confidence_ok", "value": {"item_id": "i1", "verdict": "FAIL", "confidence": 0.5}, "expect_ok": true}
+{"name": "confidence_too_big", "value": {"item_id": "i1", "verdict": "FAIL", "confidence": 2}, "expect_ok": false}
+{"name": "confidence_negative", "value": {"item_id": "i1", "verdict": "FAIL", "confidence": -0.1}, "expect_ok": false}
+{"name": "scores_object", "value": {"item_id": "i1", "verdict": "PASS", "scores": {"a": 1}}, "expect_ok": true}
+{"name": "scores_wrong_type", "value": {"item_id": "i1", "verdict": "PASS", "scores": [1]}, "expect_ok": false}
+{"name": "item_id_number", "value": {"item_id": 1, "verdict": "PASS"}, "expect_ok": false}
+{"name": "not_an_object", "value": "hello", "expect_ok": false}

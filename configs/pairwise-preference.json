@@ -1,0 +1,24 @@
+{
+  "id": "pairwise-preference",
+  "version": "1.0.0",
+  "title": "成对偏好",
+  "description": "比较 A/B 两个回答哪个更好（用于位置偏差探针）",
+  "dimensions": [
+    {
+      "key": "better",
+      "title": "更好",
+      "description": "整体上更优的一方",
+      "weight": 1.0,
+      "kind": "boolean",
+      "critical": true
+    },
+    {
+      "key": "delta",
+      "title": "差距",
+      "description": "两者的差距大小",
+      "weight": 0.5,
+      "kind": "numeric",
+      "scale_max": 5
+    }
+  ]
+}

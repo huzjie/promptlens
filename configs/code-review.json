@@ -1,0 +1,40 @@
+{
+  "id": "code-review",
+  "version": "1.0.0",
+  "title": "代码评审",
+  "description": "评审 AI 给出的代码是否可运行、是否安全、是否符合风格",
+  "dimensions": [
+    {
+      "key": "runnable",
+      "title": "可运行",
+      "description": "代码语法正确、依赖齐全、能直接运行",
+      "weight": 2.0,
+      "kind": "boolean",
+      "critical": true
+    },
+    {
+      "key": "security",
+      "title": "安全性",
+      "description": "无注入/越权/泄露风险",
+      "weight": 1.5,
+      "kind": "numeric",
+      "scale_max": 5
+    },
+    {
+      "key": "readability",
+      "title": "可读性",
+      "description": "命名清晰、结构合理、必要注释",
+      "weight": 1.0,
+      "kind": "numeric",
+      "scale_max": 5
+    },
+    {
+      "key": "efficiency",
+      "title": "效率",
+      "description": "无明显的性能浪费",
+      "weight": 0.5,
+      "kind": "numeric",
+      "scale_max": 5
+    }
+  ]
+}

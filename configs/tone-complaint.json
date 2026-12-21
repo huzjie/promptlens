@@ -1,0 +1,31 @@
+{
+  "id": "tone-complaint",
+  "version": "1.0.0",
+  "title": "客诉回复",
+  "description": "客服回复的语气、共情、可执行方案",
+  "dimensions": [
+    {
+      "key": "empathy",
+      "title": "共情",
+      "description": "先回应对方感受再谈方案",
+      "weight": 1.5,
+      "kind": "numeric",
+      "scale_max": 5
+    },
+    {
+      "key": "actionable",
+      "title": "有可行方案",
+      "description": "给出明确的下一步动作",
+      "weight": 2.0,
+      "kind": "boolean",
+      "critical": true
+    },
+    {
+      "key": "no_overpromise",
+      "title": "不过度承诺",
+      "description": "不承诺做不到的事",
+      "weight": 1.0,
+      "kind": "boolean"
+    }
+  ]
+}

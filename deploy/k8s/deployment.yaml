@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: promptlens
+  labels:
+    app: promptlens
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: promptlens
+  template:
+    metadata:
+      labels:
+        app: promptlens
+    spec:
+      containers:
+        - name: promptlens
+          image: ghcr.io/huzjie/promptlens:1.0.0
+          ports:
+            - containerPort: 8765
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8765
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8765
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: promptlens
+spec:
+  selector:
+    app: promptlens
+  ports:
+    - port: 80
+      targetPort: 8765

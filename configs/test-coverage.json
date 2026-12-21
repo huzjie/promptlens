@@ -1,0 +1,32 @@
+{
+  "id": "test-coverage",
+  "version": "1.0.0",
+  "title": "测试覆盖评审",
+  "description": "评审「这个改动该补哪些测试」的回答是否到位",
+  "dimensions": [
+    {
+      "key": "edge_cases",
+      "title": "边界覆盖",
+      "description": "列出了空值/边界/异常路径",
+      "weight": 2.0,
+      "kind": "boolean",
+      "critical": true
+    },
+    {
+      "key": "specific",
+      "title": "具体可写",
+      "description": "给出了具体的输入输出断言",
+      "weight": 1.0,
+      "kind": "numeric",
+      "scale_max": 5
+    },
+    {
+      "key": "proportionate",
+      "title": "比例合适",
+      "description": "测试量与改动风险匹配",
+      "weight": 1.0,
+      "kind": "numeric",
+      "scale_max": 5
+    }
+  ]
+}

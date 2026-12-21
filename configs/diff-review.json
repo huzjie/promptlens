@@ -1,0 +1,32 @@
+{
+  "id": "diff-review",
+  "version": "1.0.0",
+  "title": "代码差异评审",
+  "description": "评审一个 diff：改对了没、有没有副作用、可读性",
+  "dimensions": [
+    {
+      "key": "correct",
+      "title": "改对了",
+      "description": "改动确实修复了问题",
+      "weight": 2.0,
+      "kind": "boolean",
+      "critical": true
+    },
+    {
+      "key": "side_effect",
+      "title": "无副作用",
+      "description": "没有引入回归/破坏其他调用方",
+      "weight": 1.5,
+      "kind": "numeric",
+      "scale_max": 5
+    },
+    {
+      "key": "readable",
+      "title": "可读",
+      "description": "命名清晰、改动最小",
+      "weight": 0.5,
+      "kind": "numeric",
+      "scale_max": 5
+    }
+  ]
+}

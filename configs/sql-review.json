@@ -1,0 +1,30 @@
+{
+  "id": "sql-review",
+  "version": "1.0.0",
+  "title": "SQL 性能评审",
+  "description": "评审一条 SQL 是否有全表扫描、缺失索引、隐式类型转换",
+  "dimensions": [
+    {
+      "key": "indexable",
+      "title": "可走索引",
+      "description": "WHERE/JOIN 条件能用上索引",
+      "weight": 2.0,
+      "kind": "boolean",
+      "critical": true
+    },
+    {
+      "key": "type_safe",
+      "title": "无隐式转换",
+      "description": "比较列与常量类型一致",
+      "weight": 1.0,
+      "kind": "boolean"
+    },
+    {
+      "key": "plan_cost",
+      "title": "执行代价",
+      "description": "1=很便宜, 5=很贵",
+      "weight": 1.0,
+      "kind": "severity"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "tool-use",
+  "version": "1.0.0",
+  "title": "工具调用质量",
+  "description": "Agent 的工具调用是否正确、最小、参数合法",
+  "dimensions": [
+    {
+      "key": "correct_tool",
+      "title": "选对工具",
+      "description": "调用的工具能解决问题",
+      "weight": 2.0,
+      "kind": "boolean",
+      "critical": true
+    },
+    {
+      "key": "args_valid",
+      "title": "参数合法",
+      "description": "参数符合工具 schema",
+      "weight": 1.0,
+      "kind": "numeric",
+      "scale_max": 5
+    },
+    {
+      "key": "minimal",
+      "title": "不冗余",
+      "description": "没有多余调用、没有重复调用",
+      "weight": 1.0,
+      "kind": "numeric",
+      "scale_max": 5
+    }
+  ]
+}

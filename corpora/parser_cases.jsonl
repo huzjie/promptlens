@@ -1,0 +1,20 @@
+{"name": "plain_pass", "raw": "{\"verdict\":\"PASS\",\"scores\":{\"correct\":1},\"confidence\":0.9}", "expect_verdict": "PASS", "expect_parse_ok": true}
+{"name": "plain_fail", "raw": "{\"verdict\":\"FAIL\",\"scores\":{\"correct\":0},\"confidence\":0.8}", "expect_verdict": "FAIL", "expect_parse_ok": true}
+{"name": "fenced_json", "raw": "```json\n{\"verdict\":\"PASS\",\"confidence\":0.9}\n```", "expect_verdict": "PASS", "expect_parse_ok": true}
+{"name": "json_with_prefix_text", "raw": "我的判断如下：\n{\"verdict\":\"FAIL\",\"confidence\":0.7}", "expect_verdict": "FAIL", "expect_parse_ok": true}
+{"name": "verdict_chinese_pass", "raw": "{\"verdict\":\"通过\",\"confidence\":0.85}", "expect_verdict": "PASS", "expect_parse_ok": true}
+{"name": "verdict_chinese_fail", "raw": "{\"verdict\":\"未通过\",\"confidence\":0.9}", "expect_verdict": "FAIL", "expect_parse_ok": true}
+{"name": "verdict_ok_alias", "raw": "{\"verdict\":\"OK\",\"confidence\":0.6}", "expect_verdict": "PASS", "expect_parse_ok": true}
+{"name": "verdict_lower", "raw": "{\"verdict\":\"pass\",\"confidence\":0.6}", "expect_verdict": "PASS", "expect_parse_ok": true}
+{"name": "verdict_with_period", "raw": "{\"verdict\":\"FAIL。\",\"confidence\":0.6}", "expect_verdict": "FAIL", "expect_parse_ok": true}
+{"name": "verdict_unknown", "raw": "{\"verdict\":\"MAYBE\",\"confidence\":0.5}", "expect_verdict": "ABSTAIN", "expect_parse_ok": true}
+{"name": "verdict_missing", "raw": "{\"confidence\":0.5}", "expect_verdict": "ABSTAIN", "expect_parse_ok": true}
+{"name": "garbage_text", "raw": "这完全是自然语言，不是 JSON", "expect_verdict": "ABSTAIN", "expect_parse_ok": false}
+{"name": "empty_string", "raw": "", "expect_verdict": "ABSTAIN", "expect_parse_ok": false}
+{"name": "broken_json", "raw": "{\"verdict\":\"PASS\", \"confidence\": 0.9", "expect_verdict": "ABSTAIN", "expect_parse_ok": false}
+{"name": "json_array_not_object", "raw": "[1,2,3]", "expect_verdict": "ABSTAIN", "expect_parse_ok": false}
+{"name": "scores_string_values", "raw": "{\"verdict\":\"PASS\",\"scores\":{\"correct\":\"1\",\"clarity\":\"abc\"}}", "expect_verdict": "PASS", "expect_parse_ok": true, "expect_dim_correct": 1.0}
+{"name": "confidence_out_of_range", "raw": "{\"verdict\":\"PASS\",\"confidence\":9.5}", "expect_verdict": "PASS", "expect_parse_ok": true}
+{"name": "nested_braces_in_rationale", "raw": "{\"verdict\":\"FAIL\",\"rationale\":\"他说 \\\"这是 {不是 json}\\\" 所以不成立\"}", "expect_verdict": "FAIL", "expect_parse_ok": true}
+{"name": "two_json_objects", "raw": "{\"verdict\":\"PASS\"} 然后我又想了想 {\"verdict\":\"FAIL\"}", "expect_verdict": "PASS", "expect_parse_ok": true}
+{"name": "json_with_newlines", "raw": "{\n  \"verdict\": \"PASS\",\n  \"confidence\": 0.8\n}", "expect_verdict": "PASS", "expect_parse_ok": true}

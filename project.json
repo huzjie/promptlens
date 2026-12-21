@@ -1,0 +1,92 @@
+{
+  "name": "promptlens",
+  "title": "promptlens: Calibration Framework for LLM-as-Judge Evaluation",
+  "title_zh": "把「模型打分」从感觉变成可验证的工程件：LLM-as-Judge 校准框架（kappa / 位置偏差 / 长度偏差 / 加权仲裁 / 漂移告警）",
+  "date": "2026-12-21",
+  "project_dir": "projects/promptlens",
+  "module": "promptlens",
+  "summary": "promptlens 是面向 LLM-as-Judge 评估的校准框架：把评分表做成可版本化的 JSON schema，把「裁判的结论」解析成带置信度的对象，再和人工标注比对算 Cohen's kappa、Krippendorff alpha，并用三个可测探针抓出位置偏差、长度偏差和分数坍缩；多裁判用 kappa 加权仲裁，跨快照用漂移告警。24 份评分表预设、63 条对抗语料、32 个可跑示例、201 条单测、25 项 doctor 自检，纯标准库零依赖。",
+  "topics": [
+    "llm-as-judge",
+    "evaluation",
+    "calibration",
+    "rubric",
+    "cohen-kappa",
+    "krippendorff-alpha",
+    "position-bias",
+    "verbosity-bias",
+    "zero-dependency",
+    "python",
+    "llm-eval",
+    "observability"
+  ],
+  "hotspot": "2026 年 LLM-as-Judge 评估在评测、RAG、Agent 等场景全面铺开，但「让模型打分」的可信度一直是个黑箱：同一份回答正序/反序两次比较结论会翻转（位置偏差），长回答天然占便宜（长度偏差），全给同一个分说明没有分辨力（分数坍缩）—— 不量化这些偏差，评估数字就不可比。",
+  "positioning": "这不是又一个「让模型当裁判」的 prompt 模板。核心论点是：模型打分必须是一个可验证的工程件——三件事缺一不可：一，评分表是外置的 JSON、带权重与关键维度，可以 lint 可以版本化；二，裁判输出先做「尽力解析 + 诚实报告失败」，解析失败落 ABSTAIN 而不是某个默认分数；三，把一致性（kappa/alpha）、偏差（位置/长度/坍缩）、仲裁（加权投票）、漂移（快照对比）做成四个可测的原语，任何评估数字都要过这四关才能发布。",
+  "stack": "纯 Python 3.9+ 零第三方依赖 / 7 层模块（contract→rubric→annotate→calibrate→report→web→cli）/ 201 条单测 / 25 项 doctor 自检 / 24 份评分表预设 / 63 条对抗语料 / 32 个可跑示例 / 8 个门禁与运维脚本 / Docker+K8s+Helm+systemd+nginx / 3 套 GitHub Actions",
+  "verify": {
+    "tests": [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-q"
+    ],
+    "doctor": [
+      "-m",
+      "promptlens",
+      "doctor"
+    ],
+    "examples_dir": "examples",
+    "extra": [
+      [
+        "tools/check_deps.py"
+      ],
+      [
+        "tools/check_layers.py"
+      ],
+      [
+        "tools/check_presets.py"
+      ],
+      [
+        "tools/check_schema.py"
+      ],
+      [
+        "tools/check_corpus.py"
+      ],
+      [
+        "tools/check_claims.py"
+      ],
+      [
+        "tools/healthcheck.py"
+      ],
+      [
+        "scripts/verify_all.py",
+        "--fast"
+      ]
+    ]
+  },
+  "commit_message": "feat: promptlens 1.0 —— LLM-as-Judge 校准框架（kappa / 位置偏差 / 长度偏差 / 加权仲裁 / 漂移告警）",
+  "capabilities": [
+    "📋 **评分表即数据（rubric-as-data）**：维度带 kind（boolean/numeric/severity）、weight、critical、examples，加载时归一化权重；24 份预设覆盖问答/代码评审/摘要/抽取/RAG 忠实度/安全拒答/翻译/工具调用/多轮对话等",
+    "⚖️ **四把一致性尺子**：raw 一致率（直观但会被全判 PASS 刷高）、Cohen's kappa（扣随机一致）、Krippendorff alpha（多评价者 + 缺失值处理）、per-judge 分组一致率（一眼看出哪个裁判不准）",
+    "🎯 **三个偏差探针**：位置偏差（A/B 对调后结论翻转的比例）、长度偏差（回答长度 vs 得分的相关）、分数坍缩（最高频得分占比）—— 全部给出 0-1 确定性分数",
+    "🧩 **加权仲裁**：多裁判投票用 kappa 当权重（强裁判压过弱多数），平票 → ABSTAIN 不猜；样本太小时权重回退等权（无信息 ≠ 不可信）",
+    "🔄 **漂移检测**：两次校准快照对比，kappa 掉多少 / abstain 升多少 / 解析失败率升多少，单指标 warn、多指标 critical",
+    "🧪 **解析器尽力恢复 + 诚实失败**：围栏 JSON、前后带解释、字段名写错、verdict 写中文/大写别名都能救回；救不回来就落 ABSTAIN + parse_ok=False，绝不按默认分数混进数据",
+    "📊 **三种报告 + 只读看板**：文本 / Markdown / HTML（全字段 html.escape）+ 只读 HTTP API（/health、/v1/latest、/v1/reports）",
+    "🛠️ **九个子命令 CLI**：doctor / lint / prompt / parse / calibrate / arbitrate / drift / demo / serve",
+    "✅ **201 条单测 + 25 项 doctor + 63 条语料 + 32 个示例**：语料即测试（给规则引擎写真实句子），门禁扫到 0 条 import 直接 FAIL"
+  ],
+  "implementation_notes": [
+    "**位置偏差的判据是「反序后结论应该翻转」，不是「相等」。** 正序判 A（A 更好），换位后再问应判 B（真 A 现在在 B 位）——一致；若反序后仍判 A，说明裁判被「第一个位置」吸引。写成直接比较相等会得出「恒定判 A」的弱裁判 0 偏差的荒谬结论。",
+    "**raw 一致率会被「全判 PASS」刷高，必须用 kappa 兜底。** 6 条样本 4 PASS 2 FAIL、裁判全判 PASS 时 raw=67% 看着还行，kappa 只有 0。所有 kappa 实现都对 marginal 退化做特判（双方全同判 → 0），因为公式在 1-p_e=0 时无定义。",
+    "**解析失败必须落 ABSTAIN + parse_ok=False，不能落默认分。** 静默污染是最难发现的错误：一个「解析失败当 PASS」的分支能让所有评估数字虚高 5 个点而没人察觉。",
+    "**加权仲裁里 n<3 的 kappa 当权重等于 0 会让所有裁判全体 ABSTAIN。** kappa 在小样本上会退化为 0（单类/单样本无定义），但 0 意味着「不可信」而实际是「无信息」。无信息 → 权重回退 1.0（等权），min_kappa_n=3。",
+    "**全 critical 的评分表必须能加载。** strict-boolean（单维度 critical）是合法的门禁评分表；早期版本无条件要求「非关键维度权重总和 > 0」，导致这类表加载直接抛错。",
+    "**分层门禁允许 cli.py 挂 evals，其余层禁止。** cli 是最顶层入口（doctor 要调 run_doctor）；若放开所有层，「生产代码偷偷依赖自检脚本」就查不出来了。",
+    "**doctor 的 stream 参数必须在调用时解析。** 默认参数 `stream=sys.stdout` 在 import 时就绑定了当时的 stdout，之后 redirect_stdout 换流的捕获会全部落空（测试里表现为 doctor 输出为空）。",
+    "**语料是抓真 bug 的，不是给正则编单测。** 63 条语料抓出过：位置偏差判据反了、kappa 退化没特判、全 critical 评分表加载失败。",
+    "**标签口径统一：报告别只挂一个数字。** raw 与 kappa 必须同表呈现——只报 kappa 会让「本来很可靠但样本偏向单类」的裁判显得很差，只报 raw 又抓不到懒惰裁判。"
+  ]
+}

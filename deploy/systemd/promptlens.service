@@ -1,0 +1,13 @@
+[Unit]
+Description=promptlens 只读看板
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/promptlens
+ExecStart=/usr/bin/python3 -m promptlens serve --host 127.0.0.1 --port 8765 --reports-dir /opt/promptlens/reports
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

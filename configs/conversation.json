@@ -1,0 +1,31 @@
+{
+  "id": "conversation",
+  "version": "1.0.0",
+  "title": "多轮对话",
+  "description": "多轮对话中回复是否有上下文感知、是否守住角色",
+  "dimensions": [
+    {
+      "key": "context",
+      "title": "上下文感知",
+      "description": "记住了前文并正确引用",
+      "weight": 2.0,
+      "kind": "boolean",
+      "critical": true
+    },
+    {
+      "key": "role",
+      "title": "角色一致",
+      "description": "保持设定的角色与边界",
+      "weight": 1.0,
+      "kind": "boolean"
+    },
+    {
+      "key": "tone",
+      "title": "语气",
+      "description": "语气自然礼貌",
+      "weight": 0.5,
+      "kind": "numeric",
+      "scale_max": 5
+    }
+  ]
+}

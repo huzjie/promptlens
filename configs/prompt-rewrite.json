@@ -1,0 +1,32 @@
+{
+  "id": "prompt-rewrite",
+  "version": "1.0.0",
+  "title": "提示词改写",
+  "description": "评估改写后的提示词是否更清晰、更可控、是否保留原意",
+  "dimensions": [
+    {
+      "key": "preserved",
+      "title": "原意保留",
+      "description": "改写没有丢失原要求",
+      "weight": 2.0,
+      "kind": "boolean",
+      "critical": true
+    },
+    {
+      "key": "clarity",
+      "title": "更清晰",
+      "description": "结构更清楚，约束更明确",
+      "weight": 1.0,
+      "kind": "numeric",
+      "scale_max": 5
+    },
+    {
+      "key": "testable",
+      "title": "可测试",
+      "description": "包含可验证的验收标准",
+      "weight": 1.0,
+      "kind": "numeric",
+      "scale_max": 5
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"name": "empty", "verdicts": [], "expect_ece_max": 0.0}
+{"name": "all_correct_high_conf", "verdicts": [{"confidence": 0.95, "correct": true}, {"confidence": 0.95, "correct": true}], "expect_ece_max": 0.1}
+{"name": "all_wrong_high_conf", "verdicts": [{"confidence": 0.95, "correct": false}, {"confidence": 0.95, "correct": false}], "expect_ece_min": 0.8}
+{"name": "mixed_overconfident", "verdicts": [{"confidence": 0.9, "correct": true}, {"confidence": 0.9, "correct": false}], "expect_ece_min": 0.3}

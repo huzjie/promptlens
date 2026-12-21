@@ -1,0 +1,7 @@
+{"name": "perfect_agreement", "gold": ["PASS", "FAIL", "PASS", "FAIL"], "judge": ["PASS", "FAIL", "PASS", "FAIL"], "expect_kappa_min": 0.99, "expect_n": 4}
+{"name": "all_pass_imbalanced", "gold": ["PASS", "PASS", "FAIL", "FAIL", "PASS", "PASS"], "judge": ["PASS", "PASS", "PASS", "PASS", "PASS", "PASS"], "expect_kappa_max": 0.05, "expect_n": 6}
+{"name": "all_fail_judge", "gold": ["PASS", "PASS", "FAIL", "FAIL"], "judge": ["FAIL", "FAIL", "FAIL", "FAIL"], "expect_kappa_max": 0.05, "expect_n": 4}
+{"name": "inverse_judge", "gold": ["PASS", "PASS", "FAIL", "FAIL"], "judge": ["FAIL", "FAIL", "PASS", "PASS"], "expect_kappa_max": -0.5, "expect_n": 4}
+{"name": "abstain_heavy", "gold": ["PASS", "PASS", "FAIL", "FAIL"], "judge": ["ABSTAIN", "ABSTAIN", "PASS", "FAIL"], "expect_kappa_max": 0.05, "expect_n": 2}
+{"name": "half_right", "gold": ["PASS", "PASS", "FAIL", "FAIL"], "judge": ["PASS", "FAIL", "PASS", "FAIL"], "expect_kappa_min": -0.01, "expect_kappa_max": 0.01, "expect_n": 4}
+{"name": "single_item", "gold": ["PASS"], "judge": ["PASS"], "expect_kappa_max": 0.05, "expect_n": 1}

@@ -1,0 +1,31 @@
+{
+  "id": "report-summary",
+  "version": "1.0.0",
+  "title": "长文摘要",
+  "description": "给长报告写 3 句话摘要：忠于原文、抓住结论、有数字",
+  "dimensions": [
+    {
+      "key": "faithful",
+      "title": "忠实",
+      "description": "不编造不歪曲",
+      "weight": 2.0,
+      "kind": "boolean",
+      "critical": true
+    },
+    {
+      "key": "conclusion",
+      "title": "抓住结论",
+      "description": "摘要给出原文的核心结论",
+      "weight": 1.5,
+      "kind": "numeric",
+      "scale_max": 5
+    },
+    {
+      "key": "numbers",
+      "title": "有数字",
+      "description": "引用关键数据且准确",
+      "weight": 0.5,
+      "kind": "boolean"
+    }
+  ]
+}

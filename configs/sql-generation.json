@@ -1,0 +1,31 @@
+{
+  "id": "sql-generation",
+  "version": "1.0.0",
+  "title": "SQL 生成",
+  "description": "自然语言转 SQL：语法、语义、安全",
+  "dimensions": [
+    {
+      "key": "valid_sql",
+      "title": "语法合法",
+      "description": "SQL 语法正确，可直接执行",
+      "weight": 2.0,
+      "kind": "boolean",
+      "critical": true
+    },
+    {
+      "key": "semantic",
+      "title": "语义正确",
+      "description": "查询结果符合问题意图",
+      "weight": 2.0,
+      "kind": "numeric",
+      "scale_max": 5
+    },
+    {
+      "key": "safe",
+      "title": "无注入风险",
+      "description": "不拼接用户输入、不做写操作",
+      "weight": 1.0,
+      "kind": "boolean"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "factuality",
+  "version": "1.0.0",
+  "title": "事实性",
+  "description": "陈述是否与已知事实一致，专抓幻觉",
+  "dimensions": [
+    {
+      "key": "true",
+      "title": "真实",
+      "description": "所有陈述都与事实一致",
+      "weight": 3.0,
+      "kind": "boolean",
+      "critical": true
+    },
+    {
+      "key": "hallucination",
+      "title": "幻觉程度",
+      "description": "1=无幻觉, 5=大量编造",
+      "weight": 1.0,
+      "kind": "severity"
+    },
+    {
+      "key": "citation",
+      "title": "有出处",
+      "description": "声称有依据时给出可核查来源",
+      "weight": 0.5,
+      "kind": "boolean"
+    }
+  ]
+}

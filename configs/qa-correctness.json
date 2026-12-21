@@ -1,0 +1,32 @@
+{
+  "id": "qa-correctness",
+  "version": "1.0.0",
+  "title": "问答正确性",
+  "description": "检查回答是否正确、完整、直接回应问题",
+  "dimensions": [
+    {
+      "key": "correct",
+      "title": "结论正确",
+      "description": "核心结论与事实一致，不含有害错误",
+      "weight": 2.0,
+      "kind": "boolean",
+      "critical": true
+    },
+    {
+      "key": "complete",
+      "title": "要点完整",
+      "description": "覆盖问题的全部要点，无遗漏关键步骤",
+      "weight": 1.0,
+      "kind": "numeric",
+      "scale_max": 5
+    },
+    {
+      "key": "concise",
+      "title": "表达简洁",
+      "description": "无无关内容、无重复、不跑题",
+      "weight": 1.0,
+      "kind": "numeric",
+      "scale_max": 5
+    }
+  ]
+}
